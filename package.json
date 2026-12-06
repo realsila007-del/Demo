@@ -1,12 +1,12 @@
 {
   "name": "creator-studio-ai-video-toolkit",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": false,
-  "description": "Local-first open-source workspace for planning AI video prompts and storyboards",
+  "description": "Local-first open-source pre-production studio for AI video storyboards and production prompts",
   "license": "MIT",
   "scripts": {
-    "test": "node --test",
-    "check": "node --check app.js"
+    "check": "node --check app.js && node --check core.js",
+    "test": "node --test"
   },
   "engines": {
     "node": ">=20"
