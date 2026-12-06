@@ -45,7 +45,8 @@
     const p = normalizeProject(project);
     const f = p.fields;
     if (!f.idea.trim()) throw new Error("Avval video g‘oyasini yozing.");
-    const scenes = p.scenes;\n    if (!scenes.length) throw new Error("Kamida bitta sahna qo‘shing yoki storyboard yarating.");
+    const scenes = p.scenes;
+    if (!scenes.length) throw new Error("Kamida bitta sahna qo‘shing yoki storyboard yarating.");
     const total = scenes.reduce((sum, s) => sum + Number(s.duration || 0), 0);
     const scenePlan = scenes.map((s, i) => [
       "SCENE " + String(i + 1).padStart(2, "0") + " — " + s.title,
