@@ -100,7 +100,10 @@
   }
   function qualityChecks(project) {
     const p = normalizeProject(project), f = p.fields;
+    const sceneTotal = p.scenes.reduce((sum, s) => sum + Number(s.duration || 0), 0);
+    const targetDuration = Number(f.duration) || 0;
     const checks = [
+      { label: "Sahna davomiyligi targetga mos", ok: p.scenes.length > 0 && sceneTotal === targetDuration, detail: "Hozirgi sahnalar: " + sceneTotal + " soniya. Maqsad: " + targetDuration + " soniya." },
       { label: "Asosiy g‘oya kiritilgan", ok: !!f.idea.trim(), detail: "G‘oya bo‘lmasa prompt yaratilmaydi." },
       { label: "Video nomi mavjud", ok: !!f.title.trim(), detail: "Loyihani boshqalardan ajratishga yordam beradi." },
       { label: "Sahnalar mavjud", ok: p.scenes.length > 0, detail: "Sahnalarni alohida tahrirlash mumkin." },
