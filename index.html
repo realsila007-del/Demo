@@ -4,41 +4,50 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1020">
-<meta name="description" content="Free local-first toolkit for planning short-form AI videos, storyboards, voice-over, and production prompts.">
-<title>Creator Studio — AI Video Creator Toolkit</title>
+<meta name="description" content="Free, local-first AI video pre-production studio: storyboard, continuity, voice-over, quality checks and production prompts.">
+<meta property="og:title" content="Creator Studio — AI Video Pre-production">
+<meta property="og:description" content="Turn a video idea into a production-ready brief and editable storyboard.">
+<title>Creator Studio — AI Video Pre-production</title>
 <link rel="stylesheet" href="styles.css">
+<script src="core.js" defer></script>
 <script src="app.js" defer></script>
 </head>
 <body>
-<header class="topbar"><a class="brand" href="#"><span class="brand-icon">✦</span><span>CREATOR <b>STUDIO</b><small>AI VIDEO WORKSPACE</small></span></a><div class="top-actions"><span class="save-state" id="save-state">● Qurilmangizda saqlanadi</span><button class="btn ghost" id="reset" type="button">Tozalash</button><button class="btn primary" id="export-json" type="button">Loyihani eksport qilish ↓</button></div></header>
+<header class="topbar">
+<a class="brand" href="#" aria-label="Creator Studio home"><span class="brand-icon">✦</span><span>CREATOR <b>STUDIO</b><small>AI VIDEO PRE-PRODUCTION</small></span></a>
+<div class="top-actions"><span class="save-state" id="save-state" role="status">● Qurilmangizda saqlanadi</span><button class="btn ghost" id="reset" type="button">Tozalash</button><button class="btn primary" id="export-json" type="button">Eksport ↓</button></div>
+</header>
 <main class="shell">
-<section class="hero"><p class="kicker">G‘OYADAN TAYYOR PROMPTGACHA</p><h1>Videongizni <span>professional</span><br>rejalashtiring.</h1><p class="hero-copy">AI video uchun ssenariy, sahnalar, ovoz matni va aniq ishlab chiqarish promptini bitta joyda yarating.</p><div class="feature-row"><span>✦ Bepul va ochiq kodli</span><span>◈ Internet talab qilmaydi</span><span>⌘ Ma’lumotlar o‘zingizda</span></div></section>
+<section class="hero"><p class="kicker">IDEA → STORYBOARD → PRODUCTION BRIEF</p><h1>Har bir kadrga<br><span>aniq maqsad.</span></h1><p class="hero-copy">AI video yaratishdan oldin hikoya, sahnalar, kamera, davomiylik va ovozni bir joyda puxta rejalashtiring.</p><div class="feature-row"><span>✦ Bepul va ochiq kodli</span><span>◈ Offline ishlaydi</span><span>⌘ Ma’lumotlar qurilmangizda</span><span>✓ Sifat nazorati</span></div></section>
 <section class="workspace">
 <div class="column">
-<article class="panel"><div class="panel-head"><div><p class="kicker">01 / LOYIHA</p><h2>Video sozlamalari</h2></div><span class="step">01</span></div>
+<article class="panel"><div class="panel-head"><div><p class="kicker">01 / PROJECT BRIEF</p><h2>Video sozlamalari</h2></div><span class="step">01</span></div>
+<label class="field">Tezkor shablon<select id="template"><option value="">Shablon tanlang…</option><option value="cinematic">Kinematik hikoya</option><option value="product">Mahsulot reklamasi</option><option value="horror">Sirli / qo‘rqinchli hikoya</option><option value="documentary">Mini hujjatli video</option><option value="animal">Hayvonlar haqidagi video</option></select></label>
 <label class="field">Video nomi<input id="title" maxlength="100" value="Mening yangi videom" placeholder="Video nomi"></label>
-<label class="field">Asosiy g‘oya<textarea id="idea" rows="3" maxlength="1200" placeholder="Masalan: -15°C sovuqda ko‘chadagi mushuk uchun issiq va chiroyli uy qurish..."></textarea></label>
+<label class="field">Asosiy g‘oya<textarea id="idea" rows="3" maxlength="1200" placeholder="Masalan: -15°C sovuqda ko‘chadagi mushuk uchun issiq boshpana qurish…"></textarea></label>
 <div class="grid two">
 <label class="field">Platforma<select id="platform"><option>Instagram Reels</option><option>TikTok</option><option>YouTube Shorts</option><option>YouTube video</option></select></label>
-<label class="field">Davomiyligi<select id="duration"><option value="15">15 soniya</option><option value="30" selected>30 soniya</option><option value="45">45 soniya</option><option value="60">60 soniya</option><option value="90">90 soniya</option></select></label>
+<label class="field">Davomiyligi<select id="duration"><option value="15">15 soniya</option><option value="30" selected>30 soniya</option><option value="45">45 soniya</option><option value="60">60 soniya</option><option value="90">90 soniya</option><option value="120">120 soniya</option></select></label>
 <label class="field">Sahnalar soni<select id="scene-count"><option>3</option><option>4</option><option selected>6</option><option>8</option><option>10</option></select></label>
 <label class="field">Kadr formati<select id="ratio"><option value="9:16 vertical, 1080x1920">9:16 · Vertikal</option><option value="16:9 landscape, 1920x1080">16:9 · Gorizontal</option><option value="1:1 square, 1080x1080">1:1 · Kvadrat</option></select></label>
 <label class="field">Vizual uslub<select id="style"><option value="cinematic realistic 3D animation">Cinematic realistic 3D</option><option value="photorealistic live action">Fotorealistik</option><option value="stylized high-quality 3D animation">Sifatli 3D animatsiya</option><option value="hand-crafted 2D cutout animation">2D cutout animatsiya</option><option value="documentary realism">Hujjatli film uslubi</option><option value="stop-motion animation">Stop-motion</option></select></label>
 <label class="field">Til<select id="language"><option value="Uzbek">O‘zbekcha</option><option value="English">English</option><option value="Russian">Русский</option></select></label>
 </div>
-<label class="field">Qahramon va ko‘rinish davomiyligi<textarea id="character" rows="2" maxlength="700" placeholder="Qahramonning ko‘rinishi, kiyimi, rangi, o‘lchami. Har bir sahnada aynan bir xil qolsin..."></textarea></label>
-<label class="field">Ovoz va musiqa<textarea id="audio" rows="2" maxlength="500" placeholder="Masalan: tabiiy o‘zbekcha diktor ovozi, sokin fon musiqasi, qor shitirlashi..."></textarea></label>
-<label class="field">Qo‘shimcha talablar<textarea id="extra" rows="2" maxlength="700" placeholder="Kamera harakati, yorug‘lik, kayfiyat, montaj..."></textarea></label>
-<div class="actions"><button class="btn primary wide" id="generate" type="button">✦ To‘liq prompt yaratish</button></div>
+<label class="field">Qahramon va vizual davomiylik<textarea id="character" rows="3" maxlength="700" placeholder="Qahramonning yoshi emas, ko‘rinadigan belgilari: rang, kiyim, tana tuzilishi, buyumlari. Har sahnada o‘zgarmasin…"></textarea></label>
+<label class="field">Ovoz va musiqa<textarea id="audio" rows="2" maxlength="500" placeholder="Diktor ovozi, til, musiqa kayfiyati, muhit tovushlari…"></textarea></label>
+<label class="field">Qo‘shimcha rejissyorlik ko‘rsatmasi<textarea id="extra" rows="2" maxlength="700" placeholder="Kamera, yorug‘lik, rang, montaj ritmi, atmosfera…"></textarea></label>
+<div class="actions"><button class="btn primary wide" id="generate" type="button">✦ Production brief yaratish</button></div>
 </article>
-<article class="panel"><div class="panel-head"><div><p class="kicker">02 / STORYBOARD</p><h2>Sahnalar rejasi</h2></div><button class="btn ghost small" id="add-scene" type="button">＋ Sahna qo‘shish</button></div><p class="muted">Har bir sahnani alohida tahrirlang. O‘zgarishlar avtomatik saqlanadi.</p><div id="scenes" class="scene-list"><p class="empty">Avval g‘oyangizni yozib, “To‘liq prompt yaratish” tugmasini bosing.</p></div></article>
+<article class="panel"><div class="panel-head"><div><p class="kicker">02 / SHOT LIST</p><h2>Sahnalar va timeline</h2></div><button class="btn ghost small" id="add-scene" type="button">＋ Sahna</button></div><p class="muted">Sahnalarni tahrirlang, nusxalang va tartibini o‘zgartiring. Davomiyliklar umumiy video vaqtiga taqsimlanadi.</p><div id="timeline" class="timeline" aria-live="polite"></div><div id="scenes" class="scene-list"><p class="empty">G‘oyani kiriting va production brief yarating.</p></div></article>
 </div>
 <aside class="column">
-<article class="panel output-panel"><div class="panel-head"><div><p class="kicker">03 / AI PROMPT</p><h2>Tayyor ishlab chiqarish prompti</h2></div><span class="spark">✧</span></div><div id="output" class="output" aria-live="polite">G‘oyangizni kiriting va prompt yarating. Sizga sahnalar bo‘yicha aniq ko‘rsatmalar tayyorlanadi.</div><div class="button-row"><button class="btn primary" id="copy" type="button">Nusxalash</button><button class="btn ghost" id="download-txt" type="button">TXT ↓</button></div><p id="status" class="status" aria-live="polite"></p></article>
-<article class="panel"><div class="panel-head"><div><p class="kicker">04 / VOICE-OVER</p><h2>Diktor matni</h2></div></div><label class="field">Ovozli matn<textarea id="voice" rows="7" placeholder="Diktor aytadigan gaplarni shu yerga yozing. Har bir jumla video davomiyligiga mos bo‘lsin..."></textarea></label><div class="button-row"><button class="btn ghost" id="copy-voice" type="button">Ovoz matnini nusxalash</button><button class="btn ghost" id="download-voice" type="button">TXT ↓</button></div></article>
-<article class="panel tips"><p class="kicker">DIRECTOR CHECKLIST</p><h2>Yaxshi natija uchun</h2><ul><li>Har bir sahnada bitta asosiy harakat bo‘lsin.</li><li>Qahramon ko‘rinishini barcha sahnalarda bir xil saqlang.</li><li>Kamera harakatini aniq va sodda yozing.</li><li>Ovoz matnini video vaqtiga moslang.</li><li>Har bir klipni yaratgandan keyin natijani tekshiring.</li></ul></article>
+<article class="panel output-panel"><div class="panel-head"><div><p class="kicker">03 / PRODUCTION PROMPT</p><h2>Tayyor prompt</h2></div><span class="spark">✧</span></div><div id="output" class="output" aria-live="polite">G‘oyangizni kiriting. Creator Studio sahnalar rejasini va ishlab chiqarish uchun batafsil promptni tuzadi.</div><div class="button-row"><button class="btn primary" id="copy" type="button">Nusxalash</button><button class="btn ghost" id="download-txt" type="button">TXT ↓</button></div><p id="status" class="status" role="status" aria-live="polite"></p></article>
+<article class="panel"><div class="panel-head"><div><p class="kicker">04 / QUALITY GATE</p><h2>Loyiha tekshiruvi</h2></div><span class="step">QA</span></div><p class="muted">Promptni eksport qilishdan oldin yetishmayotgan yo‘nalishlarni ko‘ring.</p><ul id="quality-list" class="quality-list"><li class="muted">Hali tekshiruv o‘tkazilmadi.</li></ul></article>
+<article class="panel"><div class="panel-head"><div><p class="kicker">05 / VOICE-OVER</p><h2>Diktor matni</h2></div></div><label class="field">Ovozli matn<textarea id="voice" rows="7" maxlength="3000" placeholder="Diktor aytadigan matn. Jumla uzunligi video davomiyligiga mos bo‘lsin…"></textarea></label><div class="button-row"><button class="btn ghost" id="copy-voice" type="button">Nusxalash</button><button class="btn ghost" id="download-voice" type="button">TXT ↓</button></div></article>
+<article class="panel"><div class="panel-head"><div><p class="kicker">06 / PORTABILITY</p><h2>Loyiha fayllari</h2></div></div><p class="muted">JSON zaxira nusxasini yuklab oling yoki oldingi loyihani qayta oching.</p><input id="import-file" class="file-input" type="file" accept="application/json,.json"><label class="btn ghost import-label" for="import-file">JSON loyihani import qilish ↑</label><button class="btn ghost wide" id="export-markdown" type="button">Production brief · Markdown ↓</button></article>
+<article class="panel tips"><p class="kicker">DIRECTOR NOTES</p><h2>Yaxshi natija formulasi</h2><ul><li>Har sahnada bitta asosiy harakat.</li><li>Qahramon va rekvizitlar izchil ko‘rinsin.</li><li>Kamera harakati aniq sababga ega bo‘lsin.</li><li>Harakat va ovoz bir-biriga mos tushsin.</li><li>Yakuniy videoni AI servisida alohida render qiling.</li></ul></article>
 </aside>
 </section>
-<footer><span>✦ CREATOR STUDIO</span><span>Open source · Local-first · Made for creators</span></footer>
+<footer><span>✦ CREATOR STUDIO</span><span>Open source · Local-first · No tracking · No API key</span></footer>
 </main>
 </body></html>
