@@ -37,7 +37,7 @@
       title: String(s?.title || "Sahna " + (i + 1)).slice(0, 100),
       description: String(s?.description || "").slice(0, 1200),
       camera: String(s?.camera || "").slice(0, 240),
-      duration: clamp(s?.duration, 1, 3600)
+      duration: clamp(parseInt(s?.duration, 10), 1, 3600)
     })) : [];
     return { version: VERSION, fields, scenes };
   }
