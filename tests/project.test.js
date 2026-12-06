@@ -84,3 +84,15 @@ test("interactive application features are wired and no external runtime is requ
   }
   assert.doesNotMatch(js, /https?:\/\//, "Application script should not call remote services");
 });
+
+test("quality gate detects mismatched scene runtime", () => {
+  const fields = { idea: "A short story", duration: "30" };
+  const scenes = Core.createScenes(fields.idea, 3, 30);
+  assert.equal(Core.qualityChecks({version:2, fields, scenes}).find(c => c.label === "Sahna davomiyligi targetga mos").ok, true);
+  scenes[0].duration += 1;
+  assert.equal(Core.qualityChecks({version:2, fields, scenes}).find(c => c.label === "Sahna davomiyligi targetga mos").ok, false);
+});
+
+test("production prompt refuses an empty storyboard instead of exporting stale content", () => {
+  assert.throws(() => Core.buildPrompt({version:2, fields:{idea:"A story"}, scenes:[]}), /Kamida bitta sahna/);
+});
