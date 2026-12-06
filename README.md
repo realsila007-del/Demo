@@ -59,7 +59,9 @@ The automated tests cover runtime allocation, storyboard creation, prompt conten
 - `app.js` — browser interactions, persistence, imports, and exports.
 - `tests/project.test.js` — Node.js test suite.
 - `.github/workflows/quality.yml` — CI checks on pushes and pull requests.
-- `docs/ROADMAP.md` — planned development.
+- `docs/ROADMAP.md` — shipped features and planned development.
+- `docs/ARCHITECTURE.md` — application structure and trust boundaries.
+- `CHANGELOG.md` — version history.
 - `CONTRIBUTING.md` — contribution workflow.
 - `CODE_OF_CONDUCT.md` — community standards.
 - `SECURITY.md` — responsible vulnerability reporting.
