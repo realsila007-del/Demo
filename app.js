@@ -38,7 +38,7 @@
       lastPrompt = Core.buildPrompt(project());
       $("output").textContent = lastPrompt;
       $("status").textContent = "O‘zgarishlar promptga qo‘shildi.";
-    } catch (error) { $("status").textContent = error.message; }
+    } catch (error) { lastPrompt = ""; $("output").textContent = error.message; $("status").textContent = error.message; }
     renderQuality();
   }
   function build() {
@@ -126,7 +126,8 @@
     try {
       const data = Core.normalizeProject(JSON.parse(await file.text()));
       ids.forEach(id => { $(id).value = data.fields[id] || ""; });
-      scenes = data.scenes; generated = scenes.length > 0;
+      scenes = data.scenes; generated = scenes.length > 0; lastPrompt = "";
+      if (!generated) $("output").textContent = "Import qilingan loyihada hali storyboard yo‘q. G‘oya kiriting va brief yarating.";
       renderScenes(); refreshPrompt(); save();
       $("status").textContent = "Loyiha muvaffaqiyatli import qilindi.";
     } catch (error) { $("status").textContent = "Import xatosi: " + error.message; }
