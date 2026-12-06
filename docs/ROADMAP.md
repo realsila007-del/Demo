@@ -1,31 +1,37 @@
 # Roadmap
 
-This roadmap is a public planning document, not a promise of delivery dates.
+This roadmap is a public planning document, not a promise of delivery dates. Completed items reflect the current repository state.
 
-## Current foundation
+## Shipped
 
-- [x] Local-first browser app with no account or API key
-- [x] Short-form video prompt generation
-- [x] Editable shot list
-- [x] Character continuity notes
-- [x] Voice-over text field and export
-- [x] JSON project export
-- [x] Responsive interface
+- [x] Local-first browser app with no account, API key, analytics, or remote runtime
+- [x] Structured production prompt with directing and negative constraints
+- [x] Editable storyboard with scene create, delete, duplicate, and reorder
+- [x] Runtime distribution and visual timeline
+- [x] Character and environment continuity notes
+- [x] Voice-over workspace and separate export
+- [x] JSON project export and validated import
+- [x] Markdown production brief and TXT exports
+- [x] Reusable creator templates
+- [x] Pre-production quality gate
+- [x] Pure core logic with automated Node.js tests
+- [x] GitHub Actions checks for pushes and pull requests
+- [x] Responsive interface and documented privacy boundaries
 
-## Planned improvements
+## Next priorities
 
-- [ ] Import and validate exported JSON projects
-- [ ] Automated browser tests for core workflows
-- [ ] More detailed shot timing and transition controls
-- [ ] Reusable character and location presets
-- [ ] Prompt templates for common creator formats
-- [ ] Improved multilingual interface and translation guide
-- [ ] Accessibility audit and reduced-motion option
+- [ ] Browser-level end-to-end tests for keyboard, import, and export workflows
+- [ ] Accessibility audit with screen-reader and reduced-motion testing
+- [ ] More granular transition and shot-type controls
+- [ ] Reusable character, location, and prop libraries
+- [ ] Additional translations with community review
+- [ ] Optional integrations with video providers, only with explicit user consent and clear privacy controls
 
 ## Principles
 
-1. Keep core features free and local-first.
-2. Do not transmit project content without clear user action and explanation.
-3. Prefer useful, focused features over complexity.
-4. Document limitations honestly.
-5. Welcome contributions from creators and developers at every experience level.
+1. Keep the planning core free and local-first.
+2. Never transmit project content without clear user action and explanation.
+3. Never claim that a prompt guarantees a particular AI-video result.
+4. Prefer focused, tested features over vanity complexity.
+5. Document limitations and security trade-offs honestly.
+6. Welcome contributors through transparent issues, reviews, and tests.
