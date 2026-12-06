@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Video Creator Toolkit</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#141c31;--line:#293653;--text:#edf2ff;--muted:#aab6d1;--accent:#8b7cff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#1b2850,var(--bg) 55%);font:16px/1.5 system-ui,sans-serif;color:var(--text);padding:28px 16px}
+main{max-width:850px;margin:auto}.card{background:#111a2e;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 20px 60px #0005}
+h1{margin:0 0 8px;font-size:clamp(28px,5vw,42px)}p{color:var(--muted)}label{display:block;font-weight:650;margin:16px 0 7px}
+input,select,textarea{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:11px;background:#0b1326;color:var(--text);font:inherit}
+textarea{min-height:100px;resize:vertical}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+button{margin-top:20px;padding:13px 18px;border:0;border-radius:11px;background:var(--accent);color:white;font-weight:750;font-size:16px;cursor:pointer}
+button.secondary{background:#273451;margin-left:8px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#091122;border:1px solid var(--line);border-radius:12px;padding:16px;color:#e6ebff;min-height:100px}
+small{color:var(--muted)}.note{font-size:13px;margin-top:18px}
+</style>
+</head>
+<body><main><section class="card">
+<h1>AI Video Creator Toolkit</h1>
+<p>G‘oyangizni qisqa video uchun sahna rejasi va AI promptiga aylantiring.</p>
+<label for="idea">Video g‘oyasi</label><textarea id="idea" placeholder="Masalan: qorli havoda mushuk uchun issiq uy qurish..."></textarea>
+<div class="grid">
+<div><label for="lang">Til</label><select id="lang"><option>O‘zbekcha</option><option>English</option><option>Русский</option></select></div>
+<div><label for="platform">Platforma</label><select id="platform"><option>Instagram Reels</option><option>TikTok</option><option>YouTube Shorts</option></select></div>
+<div><label for="duration">Davomiyligi</label><select id="duration"><option>15</option><option selected>30</option><option>45</option><option>60</option></select></div>
+<div><label for="scenes">Sahnalar soni</label><select id="scenes"><option>4</option><option selected>6</option><option>8</option><option>10</option></select></div>
+</div>
+<label for="style">Vizual uslub</label><select id="style"><option>Cinematic realistic 3D</option><option>Photorealistic</option><option>Stylized 3D animation</option><option>2D cutout animation</option><option>Documentary</option></select>
+<label for="extra">Qo‘shimcha talablar</label><textarea id="extra" placeholder="Qahramon ko‘rinishi, ovoz, kamera, kayfiyat..."></textarea>
+<button id="make">Prompt yaratish</button><button class="secondary" id="copy">Nusxalash</button>
+<label for="output">Tayyor prompt</label><pre id="output">Prompt shu yerda paydo bo‘ladi.</pre>
+<button class="secondary" id="download">TXT yuklab olish</button>
+<p class="note">Eslatma: bu vosita matnli prompt va sahna rejasini yaratadi. MP4 video yaratmaydi va tashqi AI servislariga ulanmaydi.</p>
+</section></main>
+<script>
+const $=id=>document.getElementById(id);
+$('make').addEventListener('click',()=>{
+ const idea=$('idea').value.trim();if(!idea){$('idea').focus();return}
+ const n=Number($('scenes').value),lang=$('lang').value,dur=Number($('duration').value);
+ const sceneLines=Array.from({length:n},(_,i)=>`Scene ${i+1}: Show the next clear story beat. Include a specific camera angle, natural character movement, environmental detail, and a smooth transition.`).join('\n');
+ $('output').textContent=`Create a ${dur}-second vertical video for ${$('platform').value}.\nLanguage: ${lang}.\nVisual style: ${$('style').value}.\n\nCORE IDEA:\n${idea}\n\nPRODUCTION RULES:\n- 9:16 aspect ratio, 1080x1920.\n- Keep characters, clothing, props, and locations visually consistent in every scene.\n- Use believable physics, natural motion, expressive but realistic animation, and cinematic lighting.\n- Avoid abrupt cuts, flicker, distorted anatomy, random text, and unwanted logos.\n- Use clear storytelling, purposeful camera movement, and smooth transitions.\n- Add suitable sound design and a natural voice-over in ${lang}, synchronized with the action.\n- Make pacing fit the total duration.\n\nSCENE PLAN:\n${sceneLines}\n\nEXTRA REQUIREMENTS:\n${$('extra').value.trim()||'No additional requirements.'}\n\nDeliver a polished, coherent short-form video.`;
+});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('output').textContent);$('copy').textContent='Nusxalandi!';setTimeout(()=>$('copy').textContent='Nusxalash',1400)}catch(e){$('output').select?.()}});
+$('download').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('output').textContent],{type:'text/plain;charset=utf-8'}));a.download='video-prompt.txt';a.click();URL.revokeObjectURL(a.href)});
+</script></body></html>
